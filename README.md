@@ -23,7 +23,7 @@ However, the architecture is intentionally generic. The same workflow can classi
 ## 🏗️ Architecture
 
 <p align="center">
-  <img src="assets/architecture.png" alt="AI Gmail Labeler Architecture" width="100%">
+  <img src="assets/architecture/architecture.png" alt="AI Gmail Labeler Architecture" width="100%">
 </p>
 
 The system combines:

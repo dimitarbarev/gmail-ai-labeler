@@ -32,21 +32,54 @@ Install Docker Desktop and make sure it is running.
 
 ---
 
-## 2. Run n8n ⚙️
+## 2. Run n8n ⚙️ 🐳
 
-Create a local n8n instance with Docker and open:
+n8n will run locally inside a **Docker container**.
+
+The repository already includes a [`compose.yaml`](./compose.yaml) file containing the required Docker configuration, including the n8n image, port, timezone, and persistent storage.
+
+Make sure **Docker Desktop is running**, open a terminal in the project's root directory, and execute:
+
+```bash
+docker compose up -d
+```
+
+Docker will automatically read `compose.yaml`, download the n8n image if necessary, and start the n8n container in the background.
+
+<img src="./assets/docker_compose_success_execution.png" alt="n8n Workflow" width="800">
+
+Once the container is running, open:
 
 ```text
 http://localhost:5678
 ```
 
+Your n8n instance should now be available.
+
+You can verify that the container is running with:
+
+```bash
+docker ps
+```
+
+To stop the n8n instance later, run:
+
+```bash
+docker compose down
+```
+
+> **Note:** The Docker volume defined in `compose.yaml` provides persistent storage, so your n8n data is preserved when the container is stopped or restarted.
+
+
 Create your n8n account and a new workflow.
+
+<img src="./assets/n8n_account.png" alt="n8n Workflow" width="800">
 
 ---
 
 ## 3. Install Ollama 🦙
 
-Install Ollama on your machine.
+Install Ollama(https://ollama.com/download) on your machine.
 
 Pull the model:
 
@@ -94,6 +127,8 @@ In Google Cloud:
 
 Use the redirect URL shown by n8n as the authorized redirect URI.
 
+<img src="./assets/google_cloud.png" alt="n8n Workflow" width="800">
+
 ---
 
 ## 6. Connect Gmail to n8n 📧 ⚙️
@@ -124,11 +159,15 @@ AI/
 
 `AI/PROCESSED` can be hidden from the Gmail sidebar.
 
+In the project `AI/` is used as a parent folder and the rest are sub-folders from it.
+
 ---
 
 ## 8. Fetch Relevant Emails 📥
 
 Use a Gmail **Get Many Messages** node.
+
+You can choose how many email you want to fetch at a time.
 
 Example configuration:
 
@@ -180,9 +219,13 @@ Use a **Basic LLM Chain** connected to:
 * 🦙 Ollama Chat Model
 * 🧩 Structured Output Parser
 
-Example categories:
+Example user prompt:
 
 ```text
+You are an email classifier for job-application emails.
+
+Classify the email into exactly one category:
+
 INTERVIEW
 OFFER
 ASSESSMENT
@@ -190,6 +233,22 @@ APPLICATION_RECEIVED
 APPLICATION_UPDATE
 REJECTION
 OTHER
+
+Rules:
+- If the email is unrelated to a job application, set job_related=false and category=OTHER.
+- APPLICATION_RECEIVED = confirmation that an application was submitted/received.
+- APPLICATION_UPDATE = status update that is not an interview, offer, assessment, or rejection.
+- Do not infer information that is not present.
+- Return only data matching the required output schema.
+
+Sender:
+{{ $json.sender }}
+
+Subject:
+{{ $json.subject }}
+
+Body:
+{{ $json.body }}
 ```
 
 Expected output:
@@ -257,6 +316,11 @@ Activate the workflow once testing is complete.
 ---
 
 ## Final Flow 🚀
+
+<img src="./assets/n8n_workflow.png" alt="n8n Workflow" width="800">
+
+
+Explained: 
 
 ```text
 Schedule Trigger

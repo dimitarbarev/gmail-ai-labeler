@@ -46,7 +46,7 @@ docker compose up -d
 
 Docker will automatically read `compose.yaml`, download the n8n image if necessary, and start the n8n container in the background.
 
-<img src="./assets/docker_compose_success_execution.png" alt="n8n Workflow" width="800">
+<img src="./assets/docker/docker_compose_success_execution.png" alt="n8n Workflow" width="800">
 
 Once the container is running, open:
 
@@ -73,7 +73,7 @@ docker compose down
 
 Create your n8n account and a new workflow.
 
-<img src="./assets/n8n_account.png" alt="n8n Workflow" width="800">
+<img src="./assets/n8n/n8n_account.png" alt="n8n Workflow" width="800">
 
 ---
 
@@ -127,7 +127,7 @@ In Google Cloud:
 
 Use the redirect URL shown by n8n as the authorized redirect URI.
 
-<img src="./assets/google_cloud.png" alt="n8n Workflow" width="800">
+<img src="./assets/google/google_cloud.png" alt="n8n Workflow" width="800">
 
 ---
 
@@ -317,7 +317,7 @@ Activate the workflow once testing is complete.
 
 ## Final Flow 🚀
 
-<img src="./assets/n8n_workflow.png" alt="n8n Workflow" width="800">
+<img src="./assets/n8n/n8n_workflow.png" alt="n8n Workflow" width="800">
 
 
 Explained: 
